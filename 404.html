@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* GitHub Pages serves this file for missing URLs at any depth (e.g. /Dashpixel/a/b).
+   Pin relative links to the project root so assets still resolve. No effect locally. */
+(function () {
+  var m = location.pathname.match(/^\/Dashpixel\//i);
+  if (m) { var b = document.createElement("base"); b.href = m[0]; document.head.appendChild(b); }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | DASHPixels Online Services LLP</title>
 <meta name="description" content="Sorry, the page you were looking for on the DASHPixels website could not be found. Visit our home page or support center instead.">

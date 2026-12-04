@@ -17,20 +17,44 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # Plain static site: no build step. Copy only the public files into _site.
+      # README.md, .github/, .gitignore and anything else not listed are not published.
       - name: Assemble site
         run: |
-          mkdir _site
-          cp *.html robots.txt _site/
-          cp -r assets _site/
+          set -euo pipefail
+          mkdir -p _site
+
+          cp ./*.html _site/
+
+          for f in robots.txt sitemap.xml favicon.ico CNAME; do
+            if [ -f "$f" ]; then cp "$f" _site/; fi
+          done
+
+          if [ -d assets ]; then
+            cp -r assets _site/
+          fi
+
           touch _site/.nojekyll
+
+      - name: Verify site
+        run: |
+          set -euo pipefail
+          test -f _site/index.html || { echo "::error::index.html missing from _site"; exit 1; }
+          for page in *.html; do
+            test -f "_site/$page" || { echo "::error::$page missing from _site"; exit 1; }
+          done
+          test -d _site/assets || { echo "::error::assets/ missing from _site"; exit 1; }
+          echo "Published files:"
+          find _site -type f | sort
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
