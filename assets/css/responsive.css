@@ -55,6 +55,7 @@
   .has-dropdown.is-open .dropdown { display: block; transform: none; }
 
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plan-panel { grid-template-columns: 1fr; }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .testimonials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -69,6 +70,8 @@
 @media (max-width: 768px) {
   .pixels { display: none; }
   .grid-2 { grid-template-columns: 1fr; }
+  .plan-grid { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
+  .plan-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .support-panel { grid-template-columns: 1fr; }
   .support-panel > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .footer-main { grid-template-columns: 1fr 1fr; gap: 2rem; }
@@ -80,7 +83,9 @@
   :root { --fs-base: 1rem; }
   .grid-3, .grid-4, .testimonials, .steps { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
+  .plan-benefits { grid-template-columns: 1fr; }
   .hero-actions .btn { width: 100%; }
+  .os-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .product-card .actions { flex-direction: column; }
   .footer-main { grid-template-columns: 1fr; }
   .spec-table th, .spec-table td { display: block; width: 100%; }

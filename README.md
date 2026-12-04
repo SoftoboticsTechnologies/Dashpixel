@@ -11,6 +11,9 @@ A fast, fully static, multi-page website: plain HTML, CSS and vanilla JavaScript
 | `printlogo.html` | Print Logo: scanner setup and printer services |
 | `smart-pc-cleaner.html` | Smart PC Cleaner 9.25 |
 | `smart-printer-setup.html` | Smart Printer Setup 9.25 |
+| `driver-updater-pro.html` | Driver Updater Pro 9.25 product page |
+| `download-driverupdaterpro.html` | Driver Updater Pro step 2: choose a Windows version |
+| `driverupdaterpro-plans.html` | Driver Updater Pro step 3: choose a 1-, 2- or 5-year plan, then Request Download |
 | `support.html` | Support center, troubleshooting categories, searchable FAQs |
 | `contact-us.html` | Contact details and contact form |
 | `404.html` | Not-found page (GitHub Pages serves it automatically) |
@@ -35,6 +38,7 @@ A fast, fully static, multi-page website: plain HTML, CSS and vanilla JavaScript
 │       ├── logo-mark.png            icon only
 │       ├── favicon.png, apple-touch-icon.png, og-image.jpg
 │       ├── banners/  products/  company/   SVG illustrations
+│       └── products/driver-updater-pro/box.svg   product box artwork
 └── .github/workflows/deploy.yml     GitHub Pages deployment
 ```
 
@@ -61,9 +65,19 @@ While a value is empty, the site behaves honestly:
 
 To collect form submissions without an email app, connect a form service (for example Formspree or Basin). Point the `<form id="contact-form">` `action` at it and remove the `mailto` handler in `main.js`.
 
+## Driver Updater Pro download flow
+
+`driver-updater-pro.html` → **Download Now** → `download-driverupdaterpro.html` → pick Windows 11/10/8/7 (`?os=windows-11`)
+→ `driverupdaterpro-plans.html` → pick a plan → **Request Download** →
+`contact-us.html?product=driver-updater-pro&topic=download&plan=1-year&os=windows-11#contact-form`.
+
+The contact page preselects the product, fills the subject, shows the chosen plan and a short context message.
+Only the values `1-year`, `2-years`, `5-years` and `windows-11/10/8/7` are accepted from the URL.
+No price is calculated and no payment is taken: the plans page summary is informational.
+
 ## Editing shared parts
 
-The header and footer are repeated in each HTML file, so every page works without JavaScript and loads in one request. To change a navigation link or footer text, make the same edit in all eight `.html` files (search and replace works well).
+The header and footer are repeated in each HTML file, so every page works without JavaScript and loads in one request. To change a navigation link or footer text, make the same edit in all eleven `.html` files (search and replace works well).
 
 ## Local preview
 

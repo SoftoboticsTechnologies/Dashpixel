@@ -18,7 +18,7 @@ window.DASHPIXELS_CONFIG = {
 
   downloads: {
     smartPcCleaner: "",     // direct installer URL for Smart PC Cleaner
-    driverUpdaterPro: "",   // direct installer URL for Driver Updater Pro
+    driverUpdaterPro: "",   // direct installer URL for Driver Updater Pro (home page card)
     smartPrinterSetup: "",  // direct installer URL for Smart Printer Setup
     scanner: ""             // direct installer URL for the scanner software (Print Logo page)
   }

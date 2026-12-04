@@ -8,6 +8,11 @@
 
   function digits(v) { return String(v || "").replace(/[^\d+]/g, ""); }
 
+  /* Driver Updater Pro flow: the only values accepted from ?plan= and ?os= */
+  var PLAN_NAMES = { "1-year": "1-Year Subscription", "2-years": "2-Years Subscription", "5-years": "5-Years Subscription" };
+  var OS_NAMES = { "windows-11": "Windows 11", "windows-10": "Windows 10", "windows-8": "Windows 8", "windows-7": "Windows 7" };
+  function pick(map, value) { return Object.prototype.hasOwnProperty.call(map, value) ? value : ""; }
+
   /* ---------- Contact details ----------
      <x data-contact="phone|email|address" data-empty="hide|tbc">
      Anchors get a tel:/mailto: href when the value exists.
@@ -111,22 +116,116 @@
     });
   }
 
+  /* ---------- Driver Updater Pro subscription plans (driverupdaterpro-plans.html) ----------
+     Purely informational: no prices are calculated and no payment is taken.
+     Request Download continues to the contact form with ?plan= (and ?os= when it came from the download page). */
+  var planForm = document.getElementById("plan-form");
+  if (planForm) {
+    var planParams = new URLSearchParams(window.location.search);
+    var planOs = pick(OS_NAMES, planParams.get("os"));
+    var osField = planForm.querySelector('input[name="os"]');
+    if (planOs && osField) {
+      osField.value = planOs;
+      osField.disabled = false;
+      var osLine = document.getElementById("plan-os-line");
+      if (osLine) {
+        osLine.querySelector("[data-plan-os]").textContent = OS_NAMES[planOs];
+        osLine.hidden = false;
+      }
+    }
+    var planRadios = planForm.querySelectorAll('input[name="plan"]');
+    var planError = document.getElementById("plan-error");
+    var planSummary = planForm.querySelector("[data-plan-summary]");
+    var planTotal = planForm.querySelector("[data-plan-total]");
+    var prePlan = pick(PLAN_NAMES, planParams.get("plan"));
+    if (prePlan) {
+      var preRadio = planForm.querySelector('input[name="plan"][value="' + prePlan + '"]');
+      if (preRadio) preRadio.checked = true;
+    }
+
+    var syncPlans = function () {
+      var current = planForm.querySelector('input[name="plan"]:checked');
+      planRadios.forEach(function (r) {
+        r.closest(".plan-card").classList.toggle("is-selected", r.checked);
+      });
+      if (current) {
+        var price = current.closest(".plan-card").querySelector(".plan-price b");
+        planSummary.textContent = "Driver Updater Pro — " + PLAN_NAMES[current.value] +
+          (price ? " ($" + price.textContent + " / Month)" : "");
+        planTotal.textContent = "To be confirmed";
+        planError.hidden = true;
+      } else {
+        planSummary.textContent = "None selected";
+        planTotal.textContent = "$0";
+      }
+    };
+    planRadios.forEach(function (r) { r.addEventListener("change", syncPlans); });
+    window.addEventListener("pageshow", syncPlans); // back/forward cache restores the checked radio
+    syncPlans();
+
+    planForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var chosen = planForm.querySelector('input[name="plan"]:checked');
+      if (!chosen || !pick(PLAN_NAMES, chosen.value)) {
+        planError.hidden = false;
+        planRadios[0].focus();
+        return;
+      }
+      window.location.href = "contact-us.html?product=driver-updater-pro&topic=download&plan=" +
+        encodeURIComponent(chosen.value) + (planOs ? "&os=" + encodeURIComponent(planOs) : "") + "#contact-form";
+    });
+  }
+
   /* ---------- Contact form ---------- */
   var form = document.getElementById("contact-form");
   if (form) {
     var params = new URLSearchParams(window.location.search);
     var product = params.get("product");
     var topic = params.get("topic");
+    var plan = pick(PLAN_NAMES, params.get("plan"));
+    var os = pick(OS_NAMES, params.get("os"));
     var productSel = form.querySelector("#cf-product");
     var subject = form.querySelector("#cf-subject");
     if (product && productSel && productSel.querySelector('option[value="' + product + '"]')) {
       productSel.value = product;
     }
+
+    /* Subscription plan field: shown for Driver Updater Pro or when a plan arrives in the URL */
+    var planSel = form.querySelector("#cf-plan");
+    var planField = document.getElementById("cf-plan-field");
+    var osInput = form.querySelector("#cf-os");
+    if (planSel && planField) {
+      if (plan) planSel.value = plan;
+      var syncPlanField = function () {
+        planField.hidden = !(productSel && productSel.value === "driver-updater-pro") && !planSel.value;
+      };
+      syncPlanField();
+      if (productSel) productSel.addEventListener("change", syncPlanField);
+    }
+    if (osInput && os) osInput.value = os;
+
     if (subject) {
       var topicText = { download: "Download request", support: "Technical support", consultation: "Schedule a consultation", partnership: "Partnership enquiry" }[topic];
       if (topicText) {
         var productName = productSel && productSel.value ? productSel.options[productSel.selectedIndex].text : "";
-        subject.value = topicText + (productName && topic === "download" ? " — " + productName : "");
+        subject.value = topicText + (productName && topic === "download" ? " — " + productName : "") +
+          (plan && topic === "download" ? " (" + PLAN_NAMES[plan] + ")" : "");
+      }
+    }
+
+    /* Context message for a Driver Updater Pro download request */
+    var context = document.getElementById("form-context");
+    if (context && product === "driver-updater-pro" && topic === "download") {
+      context.querySelector("[data-context-text]").textContent =
+        "You're requesting a download for Driver Updater Pro. Please complete your contact details and our team can assist you.";
+      if (plan) {
+        context.querySelector("[data-context-plan-name]").textContent = PLAN_NAMES[plan] + (os ? " · " + OS_NAMES[os] : "");
+        context.querySelector("[data-context-plan]").hidden = false;
+      }
+      context.hidden = false;
+      // The notice sits above the form: re-align the #contact-form jump after it appears
+      if (window.location.hash === "#contact-form") {
+        requestAnimationFrame(function () { form.scrollIntoView({ block: "start" }); });
       }
     }
 
@@ -156,10 +255,14 @@
         "Name: " + data.get("name"),
         "Email: " + data.get("email"),
         "Phone: " + (data.get("phone") || "—"),
-        "Product: " + (data.get("product") || "—"),
+        "Product: " + (data.get("product") || "—")
+      ];
+      if (data.get("plan")) lines.push("Subscription plan: " + (PLAN_NAMES[data.get("plan")] || data.get("plan")));
+      if (data.get("os")) lines.push("Windows version: " + (OS_NAMES[data.get("os")] || data.get("os")));
+      lines = lines.concat([
         "",
         data.get("message")
-      ];
+      ]);
       var href = "mailto:" + encodeURIComponent(cfg.email).replace("%40", "@") +
         "?subject=" + encodeURIComponent("[Website] " + data.get("subject")) +
         "&body=" + encodeURIComponent(lines.join("\n"));

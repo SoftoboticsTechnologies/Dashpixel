@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" role="img" aria-labelledby="t d">
+  <title id="t">Driver Updater Pro 9.25 software box and installation disc</title>
+  <desc id="d">A DASHPixels Driver Updater Pro retail box with a gauge and chip illustration, beside a disc case.</desc>
+  <defs>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15467a"/><stop offset=".55" stop-color="#0e3358"/><stop offset="1" stop-color="#0a1f3c"/></linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#061528"/><stop offset="1" stop-color="#0a1f3c"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1c64b0"/><stop offset="1" stop-color="#3aa6e0"/></linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3aa6e0"/><stop offset="1" stop-color="#1c64b0"/></linearGradient>
+    <linearGradient id="gauge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5bbbea"/><stop offset="1" stop-color="#2b7fcf"/></linearGradient>
+    <radialGradient id="disc" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#f1f9fe"/><stop offset=".45" stop-color="#cfe6f7"/><stop offset=".75" stop-color="#8ccbef"/><stop offset="1" stop-color="#3aa6e0"/></radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0a1f3c" flood-opacity=".28"/></filter>
+  </defs>
+
+  <ellipse cx="300" cy="402" rx="230" ry="16" fill="#0a1f3c" opacity=".12"/>
+
+  <!-- Box -->
+  <g filter="url(#sh)">
+    <polygon points="124,34 160,54 160,384 124,364" fill="url(#spine)"/>
+    <polygon points="124,34 344,34 380,54 160,54" fill="url(#top)"/>
+    <rect x="160" y="54" width="220" height="330" fill="url(#front)"/>
+  </g>
+  <!-- Spine label -->
+  <text transform="translate(147 300) rotate(-90)" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#cfe3f6" letter-spacing=".5">Driver Updater Pro</text>
+  <g transform="translate(135 320)"><rect width="7" height="7" rx="1.5" fill="#3aa6e0"/><rect x="0" y="10" width="5" height="5" rx="1" fill="#5bbbea" opacity=".8"/></g>
+
+  <!-- Front artwork -->
+  <rect x="160" y="54" width="220" height="6" fill="url(#band)"/>
+  <g fill="#3aa6e0"><rect x="178" y="76" width="12" height="12" rx="2.5"/><rect x="193" y="76" width="8" height="8" rx="2" opacity=".75"/><rect x="193" y="87" width="5" height="5" rx="1" opacity=".55"/></g>
+  <text x="208" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#cfe3f6" letter-spacing="1.2">DASHPIXELS</text>
+
+  <!-- Gauge -->
+  <circle cx="270" cy="168" r="58" fill="none" stroke="#15467a" stroke-width="12"/>
+  <path d="M224 202 A58 58 0 1 1 316 202" fill="none" stroke="url(#gauge)" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="270" cy="168" r="38" fill="#0a1f3c" stroke="#2b7fcf" stroke-opacity=".5"/>
+  <g stroke="#5bbbea" stroke-width="3" stroke-linecap="round"><path d="M270 168 L296 146"/></g>
+  <circle cx="270" cy="168" r="6" fill="#5bbbea"/>
+  <!-- Chip -->
+  <g transform="translate(316 104)">
+    <rect width="40" height="40" rx="7" fill="#1c64b0" stroke="#5bbbea" stroke-width="1.5"/>
+    <rect x="12" y="12" width="16" height="16" rx="3" fill="#0a1f3c" stroke="#5bbbea" stroke-width="1.5"/>
+    <g stroke="#5bbbea" stroke-width="2" stroke-linecap="round"><path d="M13 -5v5M27 -5v5M13 40v5M27 40v5M-5 13h5M-5 27h5M40 13h5M40 27h5"/></g>
+  </g>
+  <!-- Refresh arrow -->
+  <g transform="translate(184 116)" fill="none" stroke="#5bbbea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 14a14 14 0 1 1-4.1-9.9"/><path d="M28 2v8h-8"/>
+  </g>
+
+  <text x="178" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#fff">Driver</text>
+  <text x="178" y="296" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#fff">Updater Pro</text>
+  <rect x="178" y="308" width="62" height="22" rx="11" fill="#3aa6e0"/>
+  <text x="209" y="323" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0a1f3c">v 9.25</text>
+  <g fill="#8fb4d8" font-family="Segoe UI, Arial, sans-serif" font-size="10">
+    <text x="178" y="352">Scan · Update · Optimize</text>
+  </g>
+  <rect x="160" y="366" width="220" height="18" fill="#061528" opacity=".55"/>
+  <text x="270" y="379" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#9fb1c8" letter-spacing="1">FOR WINDOWS 11 · 10 · 8 · 7</text>
+  <polygon points="160,54 380,54 380,150 160,250" fill="url(#sheen)" opacity=".18"/>
+
+  <!-- Disc case -->
+  <g transform="translate(22 0)">
+  <g filter="url(#sh)">
+    <rect x="318" y="196" width="200" height="196" rx="8" fill="#e8f2fa" stroke="#cfd9e6"/>
+    <rect x="318" y="196" width="18" height="196" rx="6" fill="#cfe0ef"/>
+  </g>
+  <circle cx="427" cy="294" r="82" fill="url(#disc)" stroke="#bcdcf2"/>
+  <circle cx="427" cy="294" r="58" fill="none" stroke="#fff" stroke-opacity=".5"/>
+  <circle cx="427" cy="294" r="24" fill="#e8f2fa" stroke="#bcdcf2"/>
+  <circle cx="427" cy="294" r="9" fill="#cfd9e6"/>
+  <text x="427" y="250" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#0e3358">Driver Updater Pro</text>
+  <text x="427" y="346" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#15467a" letter-spacing="1">DASHPIXELS</text>
+  <path d="M336 198 L516 198 L516 300 Z" fill="#fff" opacity=".22"/>
+  </g>
+</svg>
