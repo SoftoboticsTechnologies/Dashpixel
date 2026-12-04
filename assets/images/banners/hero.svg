@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-labelledby="t d">
+  <title id="t">DASHPixels PC care dashboard</title>
+  <desc id="d">Illustration of a PC care dashboard with a system health gauge, a driver update card and a connected printer card.</desc>
+  <defs>
+    <linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b7fcf"/><stop offset="1" stop-color="#0e3358"/></linearGradient>
+    <linearGradient id="g-cyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3aa6e0"/><stop offset="1" stop-color="#1c64b0"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0e3358" flood-opacity=".16"/></filter>
+    <filter id="sh2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0e3358" flood-opacity=".18"/></filter>
+  </defs>
+
+  <!-- pixel motif -->
+  <g opacity=".9">
+    <rect x="24" y="70" width="22" height="22" rx="3" fill="#0e3358"/>
+    <rect x="56" y="44" width="16" height="16" rx="2" fill="#2b7fcf"/>
+    <rect x="58" y="104" width="14" height="14" rx="2" fill="#5bbbea"/>
+    <rect x="22" y="128" width="12" height="12" rx="2" fill="#15467a"/>
+    <rect x="590" y="420" width="20" height="20" rx="3" fill="#5bbbea"/>
+    <rect x="566" y="452" width="13" height="13" rx="2" fill="#0e3358"/>
+    <rect x="606" y="460" width="10" height="10" rx="2" fill="#2b7fcf"/>
+  </g>
+
+  <!-- main window -->
+  <g filter="url(#sh)">
+    <rect x="90" y="60" width="470" height="330" rx="18" fill="#fff"/>
+  </g>
+  <rect x="90" y="60" width="470" height="44" rx="18" fill="#0e3358"/>
+  <rect x="90" y="86" width="470" height="18" fill="#0e3358"/>
+  <circle cx="114" cy="82" r="5" fill="#5bbbea"/><circle cx="131" cy="82" r="5" fill="#2b7fcf"/><circle cx="148" cy="82" r="5" fill="#15467a"/>
+  <text x="325" y="87" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#cfe3f6">PC Care Dashboard</text>
+
+  <!-- sidebar -->
+  <rect x="90" y="104" width="92" height="286" fill="#f1f9fe"/>
+  <rect x="90" y="370" width="92" height="20" fill="#f1f9fe"/>
+  <g fill="#cfe3f6">
+    <rect x="108" y="128" width="56" height="10" rx="5" fill="#2b7fcf"/>
+    <rect x="108" y="156" width="48" height="8" rx="4"/>
+    <rect x="108" y="180" width="52" height="8" rx="4"/>
+    <rect x="108" y="204" width="40" height="8" rx="4"/>
+    <rect x="108" y="228" width="50" height="8" rx="4"/>
+  </g>
+
+  <!-- gauge -->
+  <circle cx="268" cy="206" r="62" fill="none" stroke="#e3f3fc" stroke-width="14"/>
+  <circle cx="268" cy="206" r="62" fill="none" stroke="url(#g-cyan)" stroke-width="14" stroke-linecap="round" stroke-dasharray="330 400" transform="rotate(-90 268 206)"/>
+  <path d="M250 206l12 12 24-26" fill="none" stroke="#1c64b0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="268" y="300" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0e3358">System optimized</text>
+
+  <!-- task list -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#34445a">
+    <rect x="360" y="130" width="176" height="40" rx="10" fill="#f5f8fb"/>
+    <circle cx="380" cy="150" r="9" fill="#16a36a"/><path d="M376 150l3 3 6-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <text x="398" y="154">Junk files cleaned</text>
+    <rect x="360" y="180" width="176" height="40" rx="10" fill="#f5f8fb"/>
+    <circle cx="380" cy="200" r="9" fill="#16a36a"/><path d="M376 200l3 3 6-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <text x="398" y="204">Startup optimized</text>
+    <rect x="360" y="230" width="176" height="40" rx="10" fill="#f5f8fb"/>
+    <circle cx="380" cy="250" r="9" fill="#16a36a"/><path d="M376 250l3 3 6-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <text x="398" y="254">Privacy traces removed</text>
+    <rect x="360" y="280" width="176" height="40" rx="10" fill="#f5f8fb"/>
+    <circle cx="380" cy="300" r="9" fill="#2b7fcf"/><path d="M380 295v6m0 0l-3-3m3 3l3-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <text x="398" y="304">Drivers up to date</text>
+  </g>
+  <rect x="210" y="336" width="326" height="32" rx="9" fill="url(#g-blue)"/>
+  <text x="373" y="357" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Run Smart Scan</text>
+
+  <!-- floating: security card -->
+  <g filter="url(#sh2)">
+    <rect x="452" y="22" width="160" height="70" rx="14" fill="#fff"/>
+  </g>
+  <rect x="468" y="38" width="38" height="38" rx="10" fill="#e3f3fc"/>
+  <path d="M487 46l11 4v8c0 8-11 12-11 12s-11-4-11-12v-8z" fill="none" stroke="#1c64b0" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M482 58l4 4 6-7" fill="none" stroke="#1c64b0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="516" y="54" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0e3358">Secure</text>
+  <text x="516" y="71" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#5c6b80">Data protected</text>
+
+  <!-- floating: driver card -->
+  <g filter="url(#sh2)">
+    <rect x="30" y="300" width="200" height="96" rx="14" fill="#fff"/>
+  </g>
+  <rect x="46" y="316" width="38" height="38" rx="10" fill="url(#g-blue)"/>
+  <rect x="56" y="326" width="18" height="18" rx="3" fill="none" stroke="#fff" stroke-width="2.2"/>
+  <rect x="61" y="331" width="8" height="8" rx="1" fill="#5bbbea"/>
+  <text x="94" y="332" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0e3358">Driver update</text>
+  <text x="94" y="349" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#5c6b80">Graphics adapter</text>
+  <rect x="46" y="368" width="168" height="8" rx="4" fill="#e3f3fc"/>
+  <rect x="46" y="368" width="124" height="8" rx="4" fill="url(#g-cyan)"/>
+
+  <!-- floating: printer card -->
+  <g filter="url(#sh2)">
+    <rect x="396" y="404" width="196" height="84" rx="14" fill="#fff"/>
+  </g>
+  <rect x="412" y="420" width="44" height="44" rx="11" fill="#e3f3fc"/>
+  <g fill="none" stroke="#1c64b0" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M424 438v-8h20v8"/><rect x="420" y="438" width="28" height="12" rx="2"/><rect x="425" y="446" width="18" height="9" fill="#fff"/>
+  </g>
+  <text x="466" y="438" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0e3358">Printer ready</text>
+  <text x="466" y="455" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#5c6b80">Connected via Wi-Fi</text>
+  <g fill="none" stroke="#3aa6e0" stroke-width="2.2" stroke-linecap="round">
+    <path d="M566 430a12 12 0 0 1 0 24"/><path d="M572 424a20 20 0 0 1 0 36" opacity=".6"/>
+  </g>
+</svg>

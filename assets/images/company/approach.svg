@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" role="img" aria-labelledby="t d">
+  <title id="t">The DASHPixels approach</title>
+  <desc id="d">A support specialist card, a support conversation and an optimization checklist, showing how DASHPixels combines software tools with expert help.</desc>
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b7fcf"/><stop offset="1" stop-color="#0e3358"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e3358"/><stop offset="1" stop-color="#061528"/></linearGradient>
+    <filter id="s" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#061528" flood-opacity=".28"/></filter>
+  </defs>
+  <rect width="560" height="440" rx="22" fill="url(#bg)"/>
+  <g opacity=".5">
+    <rect x="470" y="40" width="22" height="22" rx="3" fill="#2b7fcf"/>
+    <rect x="502" y="70" width="14" height="14" rx="2" fill="#5bbbea"/>
+    <rect x="476" y="92" width="12" height="12" rx="2" fill="#15467a"/>
+    <rect x="40" y="380" width="18" height="18" rx="3" fill="#5bbbea"/>
+    <rect x="68" y="398" width="11" height="11" rx="2" fill="#2b7fcf"/>
+  </g>
+
+  <!-- specialist card -->
+  <g filter="url(#s)"><rect x="40" y="48" width="250" height="150" rx="18" fill="#fff"/></g>
+  <circle cx="92" cy="104" r="30" fill="#e3f3fc"/>
+  <path d="M74 106a18 18 0 0 1 36 0v8a4 4 0 0 1-4 4h-2v-14h6M74 106v8a4 4 0 0 0 4 4h2v-14h-6" fill="none" stroke="#1c64b0" stroke-width="3" stroke-linejoin="round"/>
+  <text x="136" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f1b2d">Expert support</text>
+  <text x="136" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5c6b80">Chat &amp; phone assistance</text>
+  <rect x="60" y="150" width="96" height="28" rx="14" fill="#e3f3fc"/>
+  <circle cx="76" cy="164" r="5" fill="#16a36a"/>
+  <text x="88" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e3358">24/7</text>
+  <rect x="166" y="150" width="104" height="28" rx="14" fill="url(#a)"/>
+  <text x="218" y="168" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#fff">Get help</text>
+
+  <!-- chat bubbles -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="12.5">
+    <rect x="318" y="60" width="210" height="62" rx="14" fill="#15467a"/>
+    <path d="M334 120l-10 16 24-16z" fill="#15467a"/>
+    <text x="336" y="88" fill="#e3f3fc">My PC has become slow</text>
+    <text x="336" y="106" fill="#e3f3fc">after recent updates.</text>
+    <rect x="316" y="148" width="212" height="62" rx="14" fill="#3aa6e0"/>
+    <path d="M490 208l20 16-4-16z" fill="#3aa6e0"/>
+    <text x="334" y="176" fill="#fff" font-weight="600">Let's run a scan and</text>
+    <text x="334" y="194" fill="#fff" font-weight="600">update your drivers.</text>
+  </g>
+
+  <!-- checklist -->
+  <g filter="url(#s)"><rect x="40" y="232" width="488" height="168" rx="18" fill="#fff"/></g>
+  <text x="66" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f1b2d">Optimization plan</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#34445a">
+    <circle cx="76" cy="302" r="10" fill="#16a36a"/><path d="M71 302l4 4 6-7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <text x="96" y="307">Remove junk files &amp; clutter</text>
+    <circle cx="76" cy="336" r="10" fill="#16a36a"/><path d="M71 336l4 4 6-7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <text x="96" y="341">Update outdated drivers</text>
+    <circle cx="76" cy="370" r="10" fill="#2b7fcf"/><path d="M76 365v6l3 2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <text x="96" y="375">Keep your PC running smoothly</text>
+  </g>
+  <rect x="336" y="292" width="168" height="10" rx="5" fill="#e3f3fc"/>
+  <rect x="336" y="292" width="138" height="10" rx="5" fill="url(#a)"/>
+  <rect x="336" y="326" width="168" height="10" rx="5" fill="#e3f3fc"/>
+  <rect x="336" y="326" width="112" height="10" rx="5" fill="url(#a)"/>
+  <rect x="336" y="360" width="168" height="10" rx="5" fill="#e3f3fc"/>
+  <rect x="336" y="360" width="70" height="10" rx="5" fill="url(#a)"/>
+</svg>

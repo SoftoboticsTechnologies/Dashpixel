@@ -1,0 +1,18 @@
+# Dependencies (none are needed, but never commit them if added later)
+node_modules/
+
+# Build / deploy output
+_site/
+dist/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# Local environment files
+.env
+.env.*
